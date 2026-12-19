@@ -105,6 +105,14 @@
   .more:hover{color:var(--blue-dark)}
   .caption{font-size:12px;color:var(--faint);margin:-6px 0 14px}
 
+
+  .cadrow{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+  .cadrow img{width:96px;height:84px;object-fit:contain;background:#F9FAFB;border:1px solid var(--line);border-radius:10px;padding:4px;flex-shrink:0}
+  .cadrow p{margin:0}
+  .pcard.wide{grid-column:span 2;flex-direction:row}
+  .pcard.wide .pimg{width:52%;flex-shrink:0;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}
+  @media (max-width:820px){.pcard.wide{grid-column:auto;flex-direction:column}.pcard.wide .pimg{width:auto;aspect-ratio:5/4;border-right:0;border-bottom:1px solid var(--line)}}
+
   /* oxytrack system diagram */
   .diagram{display:flex;align-items:center;justify-content:center;height:100%;padding:24px;gap:8px;flex-wrap:nowrap}
   .node{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;width:118px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
@@ -256,7 +264,7 @@
       <div>
         <p>I'm an aerospace engineering student at <strong>Kenyatta University</strong> focused on unmanned aerial systems: flight dynamics, guidance laws, state estimation and control. Most of my work starts as a Python simulation, where I can test an idea against real physics before anything flies.</p>
         <p>I also co-founded <strong>OxyTrack Technologies</strong>. We're building an ESP32-based IoT system that lets hospitals monitor their medical oxygen pipelines in real time. It won funding at the TechGrow Innovation Challenge and is now in incubation at iBizAfrica.</p>
-        <p>Outside the lab I'm Deputy Publicity Secretary of the Kenyatta University Aerospace Students Association, an IEEE and IEEE AESS member, and a Kenya Red Cross volunteer. I'm looking for <strong>research collaborations and internships</strong> in UAV autonomy, control systems and aerospace R&amp;D.</p>
+        <p>Outside the lab I'm Publicity Secretary of the Kenyatta University Aerospace Students Association, an IEEE and IEEE AESS member, and a Kenya Red Cross volunteer. I'm looking for <strong>research collaborations and internships</strong> in UAV autonomy, control systems and aerospace R&amp;D.</p>
       </div>
       <div>
         <img class="portrait" src="img/victor.jpg" alt="Portrait of Victor Kagai in an OxyTrack shirt">
@@ -361,6 +369,31 @@
       </article>
 
       <article class="pcard">
+        <div class="pimg">
+          <img src="img/jiko-tradefair.jpg" alt="Victor explaining the Eco Jiko to the Vice-Chancellor of the University of Nairobi at the Nairobi International Trade Fair" style="object-position:center 30%">
+          <div class="badge"><b>SEP</b><span>2026</span></div>
+        </div>
+        <div class="pbody">
+          <div class="kicker">CAD Design · Clean Cooking</div>
+          <h3>Eco Jiko: Efficient Biomass Cookstove</h3>
+          <p class="caption">Explaining the Eco Jiko to the Vice-Chancellor of the University of Nairobi at the Nairobi International Trade Fair, Jamhuri Showgrounds.</p>
+          <div class="cadrow">
+            <img src="img/jiko-cad.jpg" alt="Isometric CAD rendering of the Eco Jiko's double-wall conical frustum combustion chamber">
+            <p>Most Kenyan homes still cook on charcoal jikos that waste heat, burn fuel and get dangerously hot to touch. I designed an improved stove in CAD under the mentorship of Dr. Patrick Murigi at Kenyatta University.</p>
+          </div>
+          <ul>
+            <li>Conical frustum chamber that funnels hot gases onto the pot</li>
+            <li>Double-wall shell with a 5 mm insulated gap to cut heat loss and keep the outside cooler</li>
+            <li>Lower door for loading fuel, removing ash and throttling air</li>
+            <li>Built from rolled sheet metal so small workshops can make it</li>
+          </ul>
+          <div class="pfoot">
+            <div class="chips"><span class="chip">CAD</span><span class="chip">Heat Transfer</span><span class="chip">Sheet Metal</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="pcard wide">
         <div class="pimg tall">
           <div class="diagram" role="img" aria-label="AeroSystems60 workflow: CAD, aerodynamics, flight dynamics and control, autonomy">
             <div class="node"><div class="ic"><svg class="i"><use href="#i-layers"/></svg></div><b>CAD</b><span>SolidWorks</span></div>
@@ -442,10 +475,18 @@
       <a class="panel erow" href="https://www.linkedin.com/in/victor-kagai/details/experience/" target="_blank" rel="noopener">
         <div class="date"><b>JUL</b><span>2025</span></div>
         <div>
-          <h3>Deputy Publicity Secretary</h3>
+          <h3>Publicity Secretary</h3>
           <div class="org">Kenyatta University Aerospace Students Association (KUASA)</div>
-          <p>Running communications and outreach for the association, including launching the Aerospace Spotlight Series and building a dashboard to track community engagement.</p>
-          <div class="when">Jul 2025 – Present</div>
+          <p>Promoted from Deputy Publicity Secretary to lead KUASA's publicity for the new executive tenure. I tell the stories behind our projects, document technical progress, highlight opportunities, celebrate members and build KUASA's digital presence, because great work deserves to be seen.</p>
+          <div class="when">Publicity Secretary, current tenure · Deputy Publicity Secretary from Jul 2025</div>
+        </div>
+      </a>
+      <a class="panel erow" href="https://www.linkedin.com/in/victor-kagai/details/experience/" target="_blank" rel="noopener">
+        <div class="date"><b>2026</b><span>MENTEE</span></div>
+        <div>
+          <h3>Engineering &amp; Entrepreneurship Mentee</h3>
+          <div class="org">Research, Innovation &amp; Outreach, Kenyatta University</div>
+          <p>Mentored by Dr. Patrick Murigi, Coordinator of Research, Innovation and Outreach, who is helping me sharpen my CAD design skills by designing products built for entrepreneurship, where engineering and innovation meet the market. Work includes the Eco Jiko, shown at the Nairobi International Trade Fair.</p>
         </div>
       </a>
       <a class="panel erow" href="https://www.linkedin.com/in/victor-kagai/details/experience/" target="_blank" rel="noopener">
