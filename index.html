@@ -123,8 +123,11 @@
   .gtile figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78))}
   .gtile figcaption b{display:block;font-size:15px;text-transform:uppercase;letter-spacing:.3px;line-height:1.3}
   .gtile figcaption span{display:block;font-size:12.5px;opacity:.85;margin-top:3px;line-height:1.4}
+  .gtile.feature{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  .gtile.feature figcaption b{font-size:19px}
+  .gtile.feature figcaption span{font-size:14px}
   @media (max-width:960px){.gallery{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:520px){.gallery{grid-template-columns:1fr}}
+  @media (max-width:520px){.gallery{grid-template-columns:1fr}.gtile.feature{grid-column:auto;grid-row:auto;aspect-ratio:4/3}}
 
   /* experience */
   .exp{display:grid;gap:16px}
@@ -389,6 +392,11 @@
   <div class="wrap">
     <div class="head"><h2>Out in the Field</h2><p>Building, testing and showing up</p></div>
     <div class="gallery">
+      <figure class="gtile feature">
+        <img src="img/pitch.jpg" alt="Victor pitching OxyTrack on stage at Latitude 59, with the audience listening on headphones">
+        <div class="badge"><b>DEC</b><span>2026</span></div>
+        <figcaption><b>Pitching OxyTrack</b><span>On stage at Latitude 59 for the TechGrow Innovation Challenge, with the audience listening in on headphones</span></figcaption>
+      </figure>
       <figure class="gtile">
         <img src="img/g-booth.jpg" alt="OxyTrack at demo day. Our live pipeline rig at the TechGrow Innovation Challenge showcase" loading="lazy">
         <div class="badge"><b>DEC</b><span>2026</span></div>
@@ -413,11 +421,6 @@
         <img src="img/g-geoid.jpg" alt="Learning drone operations. Seeing commercial UAV mapping workflows up close at Geoid" loading="lazy">
         <div class="badge"><b>OCT</b><span>2026</span></div>
         <figcaption><b>Learning drone operations</b><span>Seeing commercial UAV mapping workflows up close at Geoid</span></figcaption>
-      </figure>
-      <figure class="gtile">
-        <img src="img/g-drone.jpg" alt="Ready for take-off. An enterprise quadcopter on its landing pad during the Geoid visit" loading="lazy">
-        <div class="badge"><b>OCT</b><span>2026</span></div>
-        <figcaption><b>Ready for take-off</b><span>An enterprise quadcopter on its landing pad during the Geoid visit</span></figcaption>
       </figure>
     </div>
   </div>
@@ -481,7 +484,7 @@
 
       <article class="pcard">
         <div class="pimg">
-          <img src="img/edu-ku.jpg" alt="Victor Kagai holding a trophy in front of an Experience KU banner at Kenyatta University" style="object-position:center 35%">
+          <img src="img/edu-ku.jpg" alt="Victor Kagai holding a trophy in front of an Experience KU banner at Kenyatta University">
           <div class="badge"><b>2024</b><span>– 2029</span></div>
         </div>
         <div class="pbody">
