@@ -113,6 +113,9 @@
   .pimg img,.panel.thermal img{cursor:zoom-in}
   .lightbox{position:fixed;inset:0;background:rgba(10,16,28,.9);display:none;align-items:center;justify-content:center;z-index:100;padding:24px;cursor:zoom-out}
   .lightbox.on{display:flex}
+  .pimg.vid{aspect-ratio:16/9}
+  .pimg video{width:100%;height:100%;object-fit:cover;display:block;background:#0b1220}
+  .fig{width:100%;border:1px solid var(--line);border-radius:10px;margin:0 0 6px;display:block;cursor:zoom-in}
   .lightbox img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
 
 
@@ -348,22 +351,25 @@
       </article>
 
       <article class="pcard">
-        <div class="pimg contain">
-          <img src="img/sitl.jpg" alt="Planned path versus flown tracks in 8 m/s wind: vector-field guidance stays within 19 m while ArduPilot's L1 controller cuts corners by up to 314 m">
-          <div class="badge"><b>SITL</b><span>FLIGHT</span></div>
+        <div class="pimg vid">
+          <video src="img/fw-zephyr.webm" poster="img/fw-zephyr.jpg" autoplay muted loop playsinline aria-label="Chase view of the Gazebo Zephyr flying wing following the planned path (blue line) on my guidance, with ArduPilot in the loop"></video>
+          <div class="badge"><b>SITL</b><span>GAZEBO</span></div>
         </div>
         <div class="pbody">
           <div class="kicker">Guidance · Flight Testing in Simulation</div>
           <h3>Fixed-Wing Path Following in ArduPilot SITL</h3>
           <p class="role">Solo project · Dec 2026</p>
-          <p class="caption">Two laps in 8 m/s wind: my guidance (blue) against ArduPilot's own L1 controller (orange). Click to enlarge.</p>
+          <p class="caption">Chase view of the Gazebo Zephyr flying wing on my guidance, with ArduPilot in the loop. The blue line is the planned path.</p>
           <p class="goal"><b>Goal:</b> fly my own guidance law on a real autopilot in simulation, and measure it against ArduPilot's.</p>
           <div class="mywork">My work</div>
           <ul>
             <li>Built <b>vector-field path following</b> and a course-hold loop that commands bank angle to ArduPlane over <b>MAVLink</b></li>
             <li>Flew 6 cases (calm, wind, gusts) and scored the <b>true position</b>: <b>2.2 m</b> RMS in calm air, <b>4.8 m</b> in 8 m/s wind</li>
             <li>Found the turns saturating in tailwinds and <b>sized the turn radius for the design wind</b>, cutting wind error from 17 m to 4.8 m RMS</li>
+            <li>Flew it on the <b>Gazebo Zephyr</b> flying wing: <b>1.0 m RMS</b> from the path over a full lap</li>
           </ul>
+          <img class="fig" src="img/sitl.jpg" alt="Planned path versus flown tracks in 8 m/s wind: vector-field guidance stays within 19 m while ArduPilot's L1 controller cuts corners by up to 314 m">
+          <p class="caption" style="margin:0 0 14px">Two laps in 8 m/s wind: my guidance (blue) against ArduPilot's own L1 controller (orange). Click to enlarge.</p>
           <div class="pfoot">
             <div class="chips"><span class="chip">ArduPilot</span><span class="chip">MAVLink</span><span class="chip">Python</span><span class="chip">GNC</span></div>
             <a class="more" href="https://github.com/Victor-Kagai/fixed-wing-path-following-sitl" target="_blank" rel="noopener">View code<svg class="i"><use href="#i-arrow"/></svg></a>
@@ -443,6 +449,7 @@
           </ul>
           <div class="pfoot">
             <div class="chips"><span class="chip">CAD</span><span class="chip">Heat Transfer</span><span class="chip">Sheet Metal</span></div>
+            <a class="more" href="docs/eco-jiko-design-report.pdf" target="_blank" rel="noopener">Design report (PDF)<svg class="i"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
       </article>
@@ -686,7 +693,7 @@
 <div class="lightbox" id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>
 <script>
   const lb=document.getElementById('lb'), lbi=lb.querySelector('img');
-  document.querySelectorAll('.pimg img, .panel.thermal img, .cadrow img').forEach(im=>im.addEventListener('click',()=>{lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('on')}));
+  document.querySelectorAll('.pimg img, .panel.thermal img, .cadrow img, .fig').forEach(im=>im.addEventListener('click',()=>{lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('on')}));
   lb.addEventListener('click',()=>lb.classList.remove('on'));
   document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 </script>
