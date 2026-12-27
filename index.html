@@ -104,6 +104,16 @@
   .more{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--blue)}
   .more:hover{color:var(--blue-dark)}
   .caption{font-size:12px;color:var(--faint);margin:-6px 0 14px}
+  .role{font-size:13px;color:var(--muted);margin:-4px 0 12px;font-weight:500}
+  .goal{font-size:15px;margin:0 0 10px}
+  .goal b,.pbody li b{color:var(--ink,#111827)}
+  .mywork{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--ink,#111827);margin:4px 0 4px}
+  .hero .who{font-size:clamp(20px,2.6vw,26px);font-weight:700;margin:0 0 4px}
+  .hero .deg{font-size:14px;opacity:.85;margin:0 0 18px}
+  .pimg img,.panel.thermal img{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;background:rgba(10,16,28,.9);display:none;align-items:center;justify-content:center;z-index:100;padding:24px;cursor:zoom-out}
+  .lightbox.on{display:flex}
+  .lightbox img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
 
 
   .cadrow{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
@@ -245,11 +255,13 @@
 
 <header class="hero" id="top">
   <div class="wrap"><div class="inner">
+    <p class="who">Victor Kagai</p>
+    <p class="deg">BSc Aerospace Engineering · Kenyatta University · Class of 2029</p>
     <h1>Engineering Things That Fly</h1>
-    <p class="lede">I'm Victor Kagai, an aerospace engineering student at Kenyatta University building guidance, navigation and control software for UAVs, and IoT systems for real-world problems.</p>
+    <p class="lede">I'm an aerospace engineering student building guidance, navigation and control software for UAVs, and IoT systems for real-world problems.</p>
     <p class="tag">Simulate first. Then build.</p>
     <div class="stats">
-      <div class="stat"><div class="ic"><svg class="i"><use href="#i-code"/></svg></div><div><b>4</b><span>Open-source<br>projects</span></div></div>
+      <div class="stat"><div class="ic"><svg class="i"><use href="#i-code"/></svg></div><div><b>5</b><span>Open-source<br>projects</span></div></div>
       <div class="stat"><div class="ic"><svg class="i"><use href="#i-award"/></svg></div><div><b>4</b><span>Certifications</span></div></div>
       <div class="stat"><div class="ic"><svg class="i"><use href="#i-rocket"/></svg></div><div><b>1</b><span>Funded startup</span></div></div>
       <div class="stat"><div class="ic"><svg class="i"><use href="#i-map-pin"/></svg></div><div><b>Nairobi</b><span>Kenya</span></div></div>
@@ -257,6 +269,7 @@
     <div class="hero-btns">
       <a class="btn white" href="#projects">See my work</a>
       <a class="btn glass" href="https://github.com/Victor-Kagai" target="_blank" rel="noopener"><svg class="i"><use href="#i-github"/></svg>GitHub</a>
+      <a class="btn glass" href="https://www.linkedin.com/in/victor-kagai" target="_blank" rel="noopener"><svg class="i"><use href="#i-linkedin"/></svg>LinkedIn</a>
     </div>
   </div></div>
 </header>
@@ -309,6 +322,54 @@
     <div class="projects">
 
       <article class="pcard">
+        <div class="pimg tall">
+          <img src="img/oxytrack.jpg" alt="The OxyTrack team holding the TechGrow Innovation Challenge 2nd place cheque" style="object-position:center 50%">
+          <div class="badge"><b>2ND</b><span>PLACE</span></div>
+        </div>
+        <div class="pbody">
+          <div class="kicker">Embedded · IoT · Healthcare</div>
+          <h3>OxyTrack: Oxygen Pipeline Monitoring</h3>
+          <p class="role">Co-founder &amp; CTO · Jun 2026 – present</p>
+          <p class="goal"><b>Goal:</b> real-time visibility of hospital oxygen pipelines, from the supply to the wards, so faults are caught before they reach patients.</p>
+          <p>Co-founded with Bunny Lagat. <b>2nd place at the TechGrow Innovation Challenge</b>; incubated at iBizAfrica.</p>
+          <ul>
+            <li><b>MVP built:</b> ESP32 sensor nodes on the pipeline feeding a central dashboard, with SMS and email alerts</li>
+            <li>Flags pressure drops and spikes, possible leaks and blockages; Venturi-based flow measurement in development</li>
+            <li>Complements existing alarm panels rather than replacing them</li>
+            <li><b>Next:</b> hardware validation and certification, a six-month hospital pilot, and a commercial launch targeted for mid-2027</li>
+            <li>Market: about 350 hospitals with piped medical gas in Kenya and 1,400 across East Africa</li>
+          </ul>
+          <div class="pfoot">
+            <div class="chips"><span class="chip">ESP32</span><span class="chip">Sensors</span><span class="chip">IoT</span><span class="chip">Dashboard</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pimg contain">
+          <img src="img/sitl.jpg" alt="Planned path versus flown tracks in 8 m/s wind: vector-field guidance stays within 19 m while ArduPilot's L1 controller cuts corners by up to 314 m">
+          <div class="badge"><b>SITL</b><span>FLIGHT</span></div>
+        </div>
+        <div class="pbody">
+          <div class="kicker">Guidance · Flight Testing in Simulation</div>
+          <h3>Fixed-Wing Path Following in ArduPilot SITL</h3>
+          <p class="role">Solo project · Dec 2026</p>
+          <p class="caption">Two laps in 8 m/s wind: my guidance (blue) against ArduPilot's own L1 controller (orange). Click to enlarge.</p>
+          <p class="goal"><b>Goal:</b> fly my own guidance law on a real autopilot in simulation, and measure it against ArduPilot's.</p>
+          <div class="mywork">My work</div>
+          <ul>
+            <li>Built <b>vector-field path following</b> and a course-hold loop that commands bank angle to ArduPlane over <b>MAVLink</b></li>
+            <li>Flew 6 cases (calm, wind, gusts) and scored the <b>true position</b>: <b>2.2 m</b> RMS in calm air, <b>4.8 m</b> in 8 m/s wind</li>
+            <li>Found the turns saturating in tailwinds and <b>sized the turn radius for the design wind</b>, cutting wind error from 17 m to 4.8 m RMS</li>
+          </ul>
+          <div class="pfoot">
+            <div class="chips"><span class="chip">ArduPilot</span><span class="chip">MAVLink</span><span class="chip">Python</span><span class="chip">GNC</span></div>
+            <a class="more" href="https://github.com/Victor-Kagai/fixed-wing-path-following-sitl" target="_blank" rel="noopener">View code<svg class="i"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pcard">
         <div class="pimg contain">
           <img src="img/aerovive.jpg" alt="3D plot of a pursuer using proportional navigation chasing an evading UAV, with the closest approach marked">
           <div class="badge"><b>3D</b><span>SIM</span></div>
@@ -316,12 +377,14 @@
         <div class="pbody">
           <div class="kicker">Guidance &amp; Control</div>
           <h3>Aerovive: UAV Pursuit &amp; Evasion</h3>
+          <p class="role">Solo project · Sep 2025 – present</p>
           <p class="caption">Run from the repo: a proportional-navigation pursuer closes to 9 m, then overshoots as the UAV breaks away.</p>
-          <p>A Python framework where a pursuer and an evading UAV fly in 3D, each acting on noisy measurements that are never quite right.</p>
+          <p class="goal"><b>Goal:</b> a 3D simulation where a pursuer and an evading UAV act on noisy measurements.</p>
+          <div class="mywork">My work</div>
           <ul>
-            <li>Pure pursuit and proportional navigation, with adaptive and augmented variants</li>
-            <li>Evasion logic that steers away from nearby threats within speed limits</li>
-            <li>Tests that let the model grow from 2D to 3D without breaking</li>
+            <li>Built <b>pure pursuit</b> and <b>proportional navigation</b> guidance, with adaptive and augmented variants</li>
+            <li>Wrote <b>evasion logic</b> that steers away from nearby threats within speed limits</li>
+            <li>Added <b>tests</b> that let the model grow from 2D to 3D without breaking</li>
           </ul>
           <div class="pfoot">
             <div class="chips"><span class="chip">Python</span><span class="chip">ProNav</span><span class="chip">Testing</span></div>
@@ -338,38 +401,18 @@
         <div class="pbody">
           <div class="kicker">Navigation · Path Planning</div>
           <h3>Autonomous UAV Waypoint Navigation</h3>
+          <p class="role">Solo project · Jan 2026 – present</p>
           <p class="caption">Run from the repo: cubic-spline and B-spline segments through the same five waypoints.</p>
-          <p>The geometry and constraint layers of a fixed-wing navigation stack, designed so planners and guidance modules can plug in on top.</p>
+          <p class="goal"><b>Goal:</b> the geometry and constraint layers of a fixed-wing navigation stack.</p>
+          <div class="mywork">My work</div>
           <ul>
-            <li>Line, arc, Bézier, cubic-spline and B-spline segments behind one interface</li>
-            <li>A constraint system that checks states and paths against vehicle limits</li>
-            <li>Airframe parameters in YAML, so one codebase fits different aircraft</li>
+            <li>Implemented <b>line, arc, Bézier, cubic-spline and B-spline</b> segments behind one interface</li>
+            <li>Designed a <b>constraint system</b> that checks states and paths against vehicle limits</li>
+            <li>Moved airframe parameters to <b>YAML</b>, so one codebase fits different aircraft</li>
           </ul>
           <div class="pfoot">
             <div class="chips"><span class="chip">Python</span><span class="chip">Splines</span><span class="chip">YAML</span></div>
             <a class="more" href="https://github.com/Victor-Kagai/autonomous-uav-waypoint-navigation-with-state-estimation-and-control" target="_blank" rel="noopener">View code<svg class="i"><use href="#i-arrow"/></svg></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="pcard">
-        <div class="pimg tall">
-          <img src="img/oxytrack.jpg" alt="The OxyTrack team holding the TechGrow Innovation Challenge 2nd place cheque" style="object-position:center 50%">
-          <div class="badge"><b>2ND</b><span>PLACE</span></div>
-        </div>
-        <div class="pbody">
-          <div class="kicker">Embedded · IoT · Healthcare</div>
-          <h3>OxyTrack: Oxygen Pipeline Monitoring</h3>
-          <p>A hospital can have oxygen at the source and still lose it to a pipeline fault nobody sees until it reaches the ward. OxyTrack gives biomedical teams real-time, pipeline-level visibility from the supply to the wards. I co-founded it with Bunny Lagat; we took 2nd place at the TechGrow Innovation Challenge and went through incubation at iBizAfrica.</p>
-          <ul>
-            <li><b>MVP built:</b> ESP32 sensor nodes on the pipeline feeding a central dashboard, with SMS and email alerts</li>
-            <li>Flags pressure drops and spikes, possible leaks and blockages; Venturi-based flow measurement in development</li>
-            <li>Complements existing alarm panels rather than replacing them</li>
-            <li><b>Next:</b> hardware validation and certification, a six-month hospital pilot, and a commercial launch targeted for mid-2027</li>
-            <li>Market: about 350 hospitals with piped medical gas in Kenya and 1,400 across East Africa</li>
-          </ul>
-          <div class="pfoot">
-            <div class="chips"><span class="chip">ESP32</span><span class="chip">Sensors</span><span class="chip">IoT</span><span class="chip">Dashboard</span></div>
           </div>
         </div>
       </article>
@@ -382,16 +425,18 @@
         <div class="pbody">
           <div class="kicker">CAD Design · Clean Cooking</div>
           <h3>Eco Jiko: Efficient Biomass Cookstove</h3>
+          <p class="role">Design project, mentored by Dr. Patrick Murigi · 2026</p>
           <p class="caption">Explaining the Eco Jiko to the Vice-Chancellor of the University of Nairobi at the Nairobi International Trade Fair, Jamhuri Showgrounds.</p>
           <div class="cadrow">
             <img src="img/jiko-cad.jpg" alt="Isometric CAD rendering of the Eco Jiko's double-wall conical frustum combustion chamber">
-            <p>Most Kenyan homes still cook on charcoal jikos that waste heat, burn fuel and get dangerously hot to touch. I designed an improved stove in CAD under the mentorship of Dr. Patrick Murigi at Kenyatta University.</p>
+            <p class="goal"><b>Goal:</b> a charcoal jiko that wastes less heat and stays safe to touch, buildable in small workshops.</p>
           </div>
+          <div class="mywork">My work</div>
           <ul>
-            <li>Conical frustum chamber that funnels hot gases onto the pot</li>
-            <li>Double-wall shell with a 5 mm insulated gap to cut heat loss and keep the outside cooler</li>
-            <li>Lower door for loading fuel, removing ash and throttling air</li>
-            <li>Built from rolled sheet metal so small workshops can make it</li>
+            <li>Designed a <b>conical frustum</b> chamber in <b>CAD</b> that funnels hot gases onto the pot</li>
+            <li>Added a <b>double-wall shell</b> with a 5 mm insulated gap to cut heat loss</li>
+            <li>Placed a lower door for fuel, ash and <b>air control</b></li>
+            <li>Developed flat patterns for <b>rolled sheet metal</b> so small workshops can make it</li>
             <li><b>Thermal model:</b> about 80% less heat lost through the side wall than a single-wall jiko (74–85% across insulation choices), and the outer shell drops from ~500 °C to ~230 °C</li>
           </ul>
           <div class="pfoot">
@@ -404,7 +449,7 @@
         <img src="img/jiko-thermal.png" alt="Eco Jiko thermal model: wall cross-section, and bar charts showing side-wall heat loss falling from 4,000 W to 811 W and outer surface temperature from 499 °C to 231 °C compared with a single-wall metal jiko">
         <figcaption>
           <div class="kicker">Eco Jiko · Thermal model</div>
-          <p>I modelled heat flow through the stove wall: conduction through the steel and insulation, then natural convection and radiation from the outer shell to the room. A single steel wall lets the outside run almost as hot as the fire. The 5 mm insulated gap holds most of that heat in, which cuts side-wall losses by about 80%. The same model shows a 10 mm gap would cut them by about 88% and bring the shell down to ~175 °C, so that is the next design change. These are calculated figures; Water Boiling Test measurements against a standard jiko come next.</p>
+          <p>I modelled <b>conduction</b> through the wall and <b>convection and radiation</b> from the shell. The 5 mm gap cuts side-wall losses by about 80%; a 10 mm gap would reach ~88% and a ~175 °C shell, the next design change. Calculated figures: Water Boiling Tests come next.</p>
         </figcaption>
       </figure>
 
@@ -424,6 +469,7 @@
         <div class="pbody">
           <div class="kicker">Self-directed · In progress</div>
           <h3>AeroSystems60</h3>
+          <p class="role">Self-directed · Started Nov 2025</p>
           <p>A 60-day program I set myself to learn the full aircraft design workflow, from parametric CAD and aerodynamic modelling to flight dynamics, control and autonomy, working toward mission-specific UAV concepts.</p>
           <div class="pfoot">
             <div class="chips"><span class="chip">SolidWorks</span><span class="chip">OpenAeroStruct</span><span class="chip">Python</span></div>
@@ -635,5 +681,12 @@
 
 <footer>© 2026 Victor Kagai · Nairobi, Kenya · Header photo: NASA / Armstrong Flight Research Center (TigerShark UAV)</footer>
 
+<div class="lightbox" id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>
+<script>
+  const lb=document.getElementById('lb'), lbi=lb.querySelector('img');
+  document.querySelectorAll('.pimg img, .panel.thermal img, .cadrow img').forEach(im=>im.addEventListener('click',()=>{lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('on')}));
+  lb.addEventListener('click',()=>lb.classList.remove('on'));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script>
 </body>
 </html>
