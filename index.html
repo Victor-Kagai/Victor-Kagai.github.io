@@ -123,6 +123,11 @@
   .cadrow img{width:96px;height:84px;object-fit:contain;background:#F9FAFB;border:1px solid var(--line);border-radius:10px;padding:4px;flex-shrink:0}
   .cadrow p{margin:0}
   .pcard.wide{grid-column:span 2;flex-direction:row}
+  .lgal{display:flex;flex-direction:column;gap:2px;background:var(--line)}
+  .lgal .hero{flex:1;min-height:0;height:auto}
+  .lgal .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;flex-shrink:0}
+  .lgal .thumbs img{aspect-ratio:1/1;height:auto}
+  @media (max-width:820px){.pcard.wide .pimg.lgal{aspect-ratio:4/5}}
   .pcard.wide .pimg{width:52%;flex-shrink:0;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}
   @media (max-width:820px){.pcard.wide{grid-column:auto;flex-direction:column}.pcard.wide .pimg{width:auto;aspect-ratio:5/4;border-right:0;border-bottom:1px solid var(--line)}}
 
@@ -377,6 +382,37 @@
         </div>
       </article>
 
+      <article class="pcard wide">
+        <div class="pimg tall lgal">
+          <img class="hero" src="img/luna-airframe.jpg" alt="The finished Luna quadplane: PU-foam fuselage with the LUNA logo, carbon booms and four lift motors">
+          <div class="thumbs">
+            <img src="img/luna-moulding.jpg" alt="Gloved hands easing a cured PU-foam airframe part out of its mould">
+            <img src="img/luna-avionics.jpg" alt="Luna's avionics: flight controller, ESCs and wiring on the VTOL frame">
+            <img src="img/luna-fieldtest.jpg" alt="The VTOL lift frame mounted on the fuselage during a night field test">
+          </div>
+          <div class="badge"><b>eVTOL</b><span>QUADPLANE</span></div>
+        </div>
+        <div class="pbody">
+          <div class="kicker">Aerospace Internship · eVTOL · Flight Test</div>
+          <h3>Luna: Lift + Cruise Quadplane</h3>
+          <p class="role">Aerospace Engineering Intern, Luna Dynamics Ltd · Jul – Aug 2026 · built at Kenyatta University and Cezeri Labs</p>
+          <p class="goal"><b>Goal:</b> build and fly a lift + cruise quadplane, proving it in simulation as a digital twin before it flew.</p>
+          <div class="mywork">My work</div>
+          <ul>
+            <li>Built the <b>digital twin</b> in <b>ArduPilot SITL</b> and <b>Gazebo</b>; my <b>hover-throttle analysis</b> led the team to refine thrust margins before manufacturing</li>
+            <li>Made airframe parts: mixed <b>two-part PU foam</b> at the set ratio, cast it into the quadplane <b>moulds</b> and cured it</li>
+            <li>Traced <b>avionics faults</b> to the component with the electronics team, using <b>logic analysers</b></li>
+            <li>Ran <b>post-test analysis</b>: parsed <b>flight telemetry logs</b> to find the root causes of control instabilities, findings that shaped the next airframe iteration</li>
+            <li>Helped with survey work and wrote <b>daily engineering reports</b></li>
+          </ul>
+          <p>A multidisciplinary team across electrical, design and analysis, and quality assurance. Working alongside teammates I also learned <b>VTOL parameter tuning</b>, <b>CG balancing</b>, <b>XFLR5</b> and <b>SUAVE</b> analysis, and the <b>Raspberry Pi 5 / ROS 2</b> companion computer.</p>
+          <p class="caption" style="margin:0 0 14px">Chief Engineer's recommendation: he could "connect computational flight models with practical hardware behaviour".</p>
+          <div class="pfoot">
+            <div class="chips"><span class="chip">ArduPilot</span><span class="chip">Gazebo</span><span class="chip">Composites</span><span class="chip">Flight Test</span><span class="chip">Log Analysis</span></div>
+          </div>
+        </div>
+      </article>
+
       <article class="pcard">
         <div class="pimg contain">
           <img src="img/aerovive.jpg" alt="3D plot of a pursuer using proportional navigation chasing an evading UAV, with the closest approach marked">
@@ -545,6 +581,15 @@
           <div class="org">OxyTrack Technologies</div>
           <p>Leading the technology for a smart medical-gas pipeline monitoring system: ESP32 sensing, firmware, dashboard and alerts. The MVP is built; next come hardware validation and a six-month hospital pilot.</p>
           <div class="when">Jun 2026 – Present · Nairobi</div>
+        </div>
+      </a>
+      <a class="panel erow" href="https://www.linkedin.com/in/victor-kagai/details/experience/" target="_blank" rel="noopener">
+        <div class="date"><b>JUL</b><span>2026</span></div>
+        <div>
+          <h3>Aerospace Engineering Intern</h3>
+          <div class="org">Luna Dynamics Ltd</div>
+          <p>A one-month sprint on Luna, a lift + cruise eVTOL quadplane, in a team spanning electrical, design and analysis, and quality assurance. I built the ArduPilot and Gazebo digital twin, moulded PU-foam airframe parts, traced avionics faults and analysed flight-test logs to find what went wrong and what to keep.</p>
+          <div class="when">Jul 2026 – Aug 2026 · Nairobi</div>
         </div>
       </a>
       <a class="panel erow" href="https://www.linkedin.com/in/victor-kagai/details/experience/" target="_blank" rel="noopener">
