@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind-aware vector-field path following for a fixed-wing UAV, flown in ArduPilot SITL – Victor Kagai</title><meta name="author" content="Victor Kagai">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 16mm 18mm 16mm 18mm; }
+body { font-family: Lato, 'Helvetica Neue', Arial, sans-serif; font-size: 10.2pt; line-height: 1.5; color: #1d232b; max-width: 820px; margin: 0 auto; padding: 0 16px; }
+header { border-bottom: 2px solid #1f4e79; padding-bottom: 8px; margin-bottom: 10px; }
+.kind { color: #1f4e79; font-size: 8.8pt; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 4px; }
+h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 6px; }
+.author { font-weight: 700; margin: 0; } .aff { margin: 0; color: #555; font-size: 9pt; }
+.aff a, a { color: #1f4e79; }
+h2 { font-size: 12pt; color: #1f4e79; margin: 16px 0 4px; break-after: avoid; }
+h3 { font-size: 10.6pt; margin: 10px 0 3px; break-after: avoid; }
+.abstract { background: #f3f6f9; padding: 6px 12px; border-left: 3px solid #1f4e79; }
+.abstract h2 { margin-top: 4px; }
+.eq { text-align: center; font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif; font-size: 11pt; margin: 6px 0; }
+.flow { font-size: 8.8pt; background: #f6f6f6; border: 1px solid #ddd; padding: 6px 10px; margin: 6px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 9.2pt; margin: 6px 0 2px; break-inside: avoid; }
+th, td { border-bottom: 1px solid #d5dbe1; padding: 3px 6px; text-align: left; } th { background: #eef2f6; }
+.tbl { break-inside: avoid; }
+.cap, figcaption { font-size: 8.6pt; color: #555; margin: 2px 0 8px; }
+figure { margin: 8px 0; break-inside: avoid; } figure img { width: 100%; } figure.small img { width: 60%; }
+code { font-size: 9pt; } ul { padding-left: 18px; } .refs { font-size: 9pt; padding-left: 18px; }
+.citeas { font-size: 8.8pt; border-top: 1px solid #ccc; padding-top: 6px; margin-top: 14px; }
+figure img{max-width:100%}@media print{nav{display:none}}</style></head><body><nav style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:9.5pt;margin:14px 0 10px"><a href="../../">← Victor Kagai · Portfolio</a><a href="Kagai_2026_vector-field-path-following-SITL.pdf" download>Download PDF</a></nav>
+<header>
+<p class="kind">Technical note · version 1.0 · December 2026</p>
+<h1>Wind-aware vector-field path following for a fixed-wing UAV, flown in ArduPilot SITL</h1>
+<p class="author">Victor Kagai</p>
+<p class="aff">Kenyatta University, Nairobi, Kenya · kagsvictor@gmail.com</p>
+</header>
+
+<section class="abstract">
+<h2>Abstract</h2>
+<p>This note describes an outer-loop guidance law for a fixed-wing UAV and its evaluation against the real
+ArduPlane autopilot in software-in-the-loop (SITL) simulation. The guidance joins the mission waypoints with
+straight lines and tangent arcs, steers onto that path with a vector field, and closes the course loop to a
+bank-angle command; ArduPlane only holds bank, airspeed and altitude. Turn radii are sized for the worst
+groundspeed the turns will see, not for calm air. Over two laps of a 4.2 km circuit at 22 m/s, the aircraft's
+true position stayed <b>2.2 m RMS</b> from the planned path in calm air, <b>4.8 m</b> in a steady 8 m/s wind and
+<b>5.0 m</b> with added turbulence. Sizing the turns for the wind cut the windy-case error from 17 m to 4.8 m RMS.
+On straight legs the guidance tracked the path 1.5–7 times more closely than ArduPlane's L1 navigation flying the
+same waypoints, with peak bank angles of 42° instead of 67°. The same code flew the Gazebo Zephyr flying wing.
+All code, configuration and flight logs are public.</p>
+</section>
+
+<h2>1. Motivation</h2>
+<p>ArduPlane's standard navigation (L1) flies from waypoint to waypoint and starts each turn as it reaches the
+next waypoint. The ground track is therefore decided in flight and depends on speed, wind and tuning. For
+geofences, airspace corridors and terrain clearance it is often better to plan a flyable path in advance and
+make the aircraft follow it. This project builds that guidance in Python, as an outer loop on top of an
+unmodified ArduPlane, and measures how closely the aircraft follows the planned path.</p>
+
+<h2>2. Method</h2>
+<div class="flow">waypoints → fillet path (lines + arcs) → vector field (course command) → course hold (bank command) → ArduPlane (GUIDED, roll-only attitude target at 20 Hz)</div>
+
+<h3>2.1 Path planning with wind-sized turns</h3>
+<p>Consecutive waypoints are joined by straight lines, and each corner is replaced by a tangent arc (a fillet).
+The planner checks that every leg is long enough to fit the arcs at both of its ends. A segment is left when
+the aircraft crosses the half-plane at its end (half-plane switching).</p>
+<p>The turn radius is chosen so that the arc can be held at the worst groundspeed the aircraft will see, cruise
+airspeed plus the design wind, while banking at a planning angle that is below the guidance's own bank limit:</p>
+<p class="eq">R = (V<sub>cruise</sub> + W<sub>design</sub>)² / (g tan φ<sub>plan</sub>) = 30² / (9.81 · tan 30°) ≈ 159 m</p>
+<p>with V<sub>cruise</sub> = 22 m/s, W<sub>design</sub> = 8 m/s and φ<sub>plan</sub> = 30°. Planning at 30° against a 40° limit leaves
+10° of bank for the course loop to correct errors.</p>
+
+<h3>2.2 Vector fields</h3>
+<p>Following Nelson, Barber, McLain and Beard [1], the commanded course on a straight line with course χ<sub>q</sub>
+and cross-track error e is</p>
+<p class="eq">χ<sub>c</sub> = χ<sub>q</sub> − χ<sub>∞</sub> (2/π) arctan(k<sub>path</sub> e)</p>
+<p>so the aircraft approaches the line at up to χ<sub>∞</sub> = 60° when far away and turns onto it smoothly as e → 0.
+On an arc of radius R, with the aircraft at distance d from the centre and angle φ around it,</p>
+<p class="eq">χ<sub>c</sub> = φ + λ [ π/2 + arctan( k<sub>orbit</sub> (d − R) / R ) ]</p>
+<p>where λ = ±1 is the turn direction. Gains: k<sub>path</sub> = 0.015 m⁻¹, k<sub>orbit</sub> = 2.5.</p>
+
+<h3>2.3 Course hold</h3>
+<p>The course command is turned into a bank command with a proportional loop plus a coordinated-turn
+feedforward on arcs, computed from the measured groundspeed V<sub>g</sub>:</p>
+<p class="eq">φ<sub>c</sub> = sat<sub>±40°</sub> [ λ arctan( V<sub>g</sub>² / (g R) ) + k<sub>χ</sub> (χ<sub>c</sub> − χ) ],  k<sub>χ</sub> = 1.6</p>
+<p>The bank command is sent to ArduPlane in GUIDED mode as a roll-only <code>SET_ATTITUDE_TARGET</code> MAVLink
+message at 20 Hz. ArduPlane's own controllers hold the bank angle, and its TECS holds airspeed and altitude.</p>
+
+<h2>3. Test setup</h2>
+<ul>
+<li><b>Autopilot and simulator:</b> ArduPilot 4.6, ArduPlane SITL with the built-in plane model, on Ubuntu 24.04.
+The aircraft takes off in AUTO and the guidance takes over in GUIDED.</li>
+<li><b>Aircraft:</b> 22 m/s cruise (AIRSPEED_CRUISE); ArduPlane's roll limit is 65°, the guidance limits itself to 40°.</li>
+<li><b>Mission:</b> a closed circuit of five waypoints with shallow, medium and sharp turns, about 4.2 km per lap,
+flown twice at 100 m above home. Home is set at the Kenyatta University field elevation (1,555 m).</li>
+<li><b>Cases:</b> calm air; a steady 8 m/s wind from the west; the same wind with 3 m/s turbulence.</li>
+<li><b>Baseline:</b> the same waypoints flown as an AUTO mission by ArduPlane's L1 controller with default SITL tuning.</li>
+<li><b>Metric:</b> distance from the simulator's <i>true</i> position to the planned path, so state-estimation error
+counts against the guidance, as it would in flight. The initial capture of the path is excluded.</li>
+</ul>
+
+<h2>4. Results</h2>
+<div class="tbl"><table>
+<tr><th>Case</th><th>RMS</th><th>95th pct.</th><th>Max</th><th>Straight legs RMS</th><th>Max bank</th></tr>
+<tr><td>Calm</td><td><b>2.2 m</b></td><td>4.0 m</td><td>4.3 m</td><td>0.8 m</td><td>29°</td></tr>
+<tr><td>Steady 8 m/s wind</td><td><b>4.8 m</b></td><td>13.0 m</td><td>18.9 m</td><td>2.3 m</td><td>42°</td></tr>
+<tr><td>8 m/s wind + 3 m/s turbulence</td><td><b>5.0 m</b></td><td>12.5 m</td><td>24.5 m</td><td>2.5 m</td><td>42°</td></tr>
+</table>
+<p class="cap">Table 1. Path-following error of the vector-field guidance in ArduPlane SITL (two laps per case).</p></div>
+
+<figure><img src="fig/wind.png" alt="Ground track and error over time in 8 m/s wind, vector-field guidance against ArduPlane L1">
+<figcaption>Figure 1. Steady 8 m/s wind from the west. Left: planned path (dashed), this guidance (blue) and
+ArduPlane L1 (orange). Right: distance from the planned path over time.</figcaption></figure>
+
+<p>The largest errors occur in the downwind turns, where groundspeed is highest. The peak bank angle of about 42°
+is slightly above the 40° the guidance commands: that is ArduPlane's roll loop overshooting the command, since
+the commanded bank is clipped at 40°, and it stays well inside the autopilot's 65° limit.</p>
+
+<h3>4.1 Effect of sizing turns for the wind</h3>
+<p>The first version planned every turn with a fixed 120 m radius. In an 8 m/s tailwind the groundspeed reaches
+30 m/s, and holding a 120 m circle then needs about 37° of bank against the 40° limit. With almost no bank left
+for corrections, the downwind turns saturated and ran wide: <b>17 m RMS, 59 m maximum</b>. With the radius sized
+by the equation in §2.1, the same wind gave <b>4.8 m RMS, 18.9 m maximum</b>.</p>
+<figure><img src="fig/v1-wind.png" alt="Version 1 with fixed 120 m turns in 8 m/s wind">
+<figcaption>Figure 2. Version 1 (fixed 120 m turns) in the same 8 m/s wind: the downwind turns run wide.</figcaption></figure>
+
+<h3>4.2 Comparison with ArduPlane L1</h3>
+<div class="tbl"><table>
+<tr><th>Case</th><th>Straight legs RMS<br>this guidance</th><th>Straight legs RMS<br>L1</th><th>Max bank<br>this guidance</th><th>Max bank<br>L1</th></tr>
+<tr><td>Calm</td><td>0.8 m</td><td>5.7 m</td><td>29°</td><td>60°</td></tr>
+<tr><td>Wind</td><td>2.3 m</td><td>7.8 m</td><td>42°</td><td>67°</td></tr>
+<tr><td>Wind + turbulence</td><td>2.5 m</td><td>3.8 m</td><td>42°</td><td>67°</td></tr>
+</table>
+<p class="cap">Table 2. Straight-leg error and peak bank, same waypoints, same simulator.</p></div>
+<p>This comparison has to be read carefully. L1 is not designed to follow a path planned in advance: it flies to
+each waypoint and then turns, so at the corners it leaves this path's corridor by up to about 320 m (over the
+whole lap its RMS distance from the planned path is about 77–79 m). The fair conclusion is not that L1 is a
+poor controller, but that a planned, flyable path keeps the aircraft inside a known corridor, and that the
+vector field follows the straight legs more tightly while banking less.</p>
+
+<h3>4.3 Gazebo Zephyr</h3>
+<figure class="small"><img src="fig/gazebo.png" alt="Gazebo Zephyr flying wing following the planned path">
+<figcaption>Figure 3. The same guidance flying ardupilot_gazebo's Zephyr flying wing in Gazebo Harmonic, with
+ArduPlane in the loop. Over one lap it stayed 1.0 m RMS (3.3 m max) from the path. Note that this figure uses
+ArduPilot's own position estimate, not the simulator's true position, so it is not directly comparable with Table 1.</figcaption></figure>
+<p>Running ArduPilot in lock-step with Gazebo needed three changes to the stock world: a 4 ms physics step instead
+of 1 ms (real time instead of 0.13× on a laptop), a level spawn pose (the stock nose-up pose triggers ArduPlane's
+"Bad launch" check), and a chase camera on a 10 mg link for recording.</p>
+
+<h2>5. Limitations</h2>
+<ul>
+<li>Simulation only. The SITL plane model is not a specific airframe, so the numbers show the guidance working with
+a real autopilot in the loop, not flight-test performance.</li>
+<li>The design wind is fixed before flight. The next step is to size turns from ArduPlane's own wind estimate (the
+<code>WIND</code> message) and replan in flight.</li>
+<li>Altitude is held by ArduPlane's TECS; the path is 2D. A 3D path with climb segments is a natural extension.</li>
+<li>Gains were tuned by hand for this aircraft; no formal stability or robustness analysis is presented.</li>
+</ul>
+
+<h2>6. Conclusion</h2>
+<p>A compact outer-loop guidance stack (fillet path planning, vector fields and a course-hold loop with
+coordinated-turn feedforward) can run on top of an unmodified ArduPlane and keep a fixed-wing aircraft within a
+few metres of a planned path in wind. The single most effective change was sizing the turns for the worst
+groundspeed rather than for calm air, which cut the windy-case error by a factor of about 3.5.</p>
+
+<h2>Code and data</h2>
+<p>Source code, configuration, unit tests and all flight logs (ArduPilot .BIN logs and CSV): <a href="https://github.com/Victor-Kagai/fixed-wing-path-following-sitl">https://github.com/Victor-Kagai/fixed-wing-path-following-sitl</a> (MIT licence).
+Every number in this note can be reproduced with <code>sitl/batch.sh</code>.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>D. R. Nelson, D. B. Barber, T. W. McLain and R. W. Beard, “Vector field path following for miniature air vehicles,” <i>IEEE Transactions on Robotics</i>, 23(3), 2007.</li>
+<li>R. W. Beard and T. W. McLain, <i>Small Unmanned Aircraft: Theory and Practice</i>, Princeton University Press, 2012, chapters 10–11.</li>
+<li>ArduPilot Dev Team, ArduPlane 4.6 and SITL, <a href="https://ardupilot.org">ardupilot.org</a>.</li>
+</ol>
+
+<p class="citeas"><b>Cite as:</b> Kagai, V. (2026). <i>Wind-aware vector-field path following for a fixed-wing UAV, flown in ArduPilot SITL</i> (Technical note, version 1.0).<br>Licence: CC BY 4.0.</p>
+</body></html>
