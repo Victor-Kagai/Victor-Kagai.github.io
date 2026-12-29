@@ -30,6 +30,9 @@
   .btn.line{background:#fff;color:#1d6fd8;border:1px solid #1d6fd8}
   .note{font-size:13px;color:#64748b;margin-top:30px;border-top:1px solid #e5e7eb;padding-top:10px}
   li{margin-bottom:5px}
+  h3{font-size:16px;color:#0f172a;margin:22px 0 4px}
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+  .gal figure{margin:6px 0}
 </style>
 </head>
 <body>
@@ -50,6 +53,7 @@
 <div class="dl">
   <a class="btn" href="Kagai_2026_CubeSat_Mission_Design.pdf" download>Technical report (PDF)</a>
   <a class="btn line" href="CubeSat_Mission_Design.xlsx" download>Design workbook (XLSX)</a>
+  <a class="btn line" href="#gallery">Gallery (27 figures)</a>
   <a class="btn line" href="https://github.com/Victor-Kagai/cubesat-mission-design-kenya" target="_blank" rel="noopener">Source on GitHub</a>
 </div>
 
@@ -88,6 +92,67 @@
 <figure>
 <img src="groundtrack.png" width="1083" height="1082" loading="lazy" alt="Three days of ground tracks over Kenya for the 475 km sun-synchronous orbit, with the ten target sites and the Nairobi and Malindi ground stations and their 10 degree visibility circles.">
 <figcaption>Three days of ground tracks over Kenya, with the Nairobi and Malindi ground stations.</figcaption></figure>
+
+
+<h2 id="gallery">Gallery</h2>
+<p>Every figure is produced by the Python tools in the repository from the analysis results; click any image for full size.</p>
+<h3>Orbit and ground tracks</h3>
+<div class="gal">
+<figure><a href="gallery/g02_world_groundtrack.png"><img src="gallery/g02_world_groundtrack.png" width="1400" height="772" loading="lazy" alt="One day of ground track. Orange dots are the daylight (imaging) half of each orbit; navy dots are the night half."></a><figcaption>One day of ground track. Orange dots are the daylight (imaging) half of each orbit; navy dots are the night half.</figcaption></figure>
+<figure><a href="gallery/g10_node_local_time.png"><img src="gallery/g10_node_local_time.png" width="1261" height="523" loading="lazy" alt="Check that the orbit is sun-synchronous: the descending node keeps a steady local time for a year."></a><figcaption>Check that the orbit is sun-synchronous: the descending node keeps a steady local time for a year.</figcaption></figure>
+</div>
+<h3>Ground-station passes</h3>
+<div class="gal">
+<figure><a href="gallery/g03_skyplots.png"><img src="gallery/g03_skyplots.png" width="1400" height="821" loading="lazy" alt="Sky plots of all passes in one week. Tracks run roughly north-south because the orbit is near-polar."></a><figcaption>Sky plots of all passes in one week. Tracks run roughly north-south because the orbit is near-polar.</figcaption></figure>
+<figure><a href="gallery/g04_elevation_one_day.png"><img src="gallery/g04_elevation_one_day.png" width="1292" height="581" loading="lazy" alt="Elevation over one day: two groups of passes, one in the morning (UTC+3 local ~10:30) and one late evening."></a><figcaption>Elevation over one day: two groups of passes, one in the morning (UTC+3 local ~10:30) and one late evening.</figcaption></figure>
+<figure><a href="gallery/g05_pass_statistics.png"><img src="gallery/g05_pass_statistics.png" width="1400" height="455" loading="lazy" alt="Pass statistics over 60 days. Most passes are low; long passes need high elevation."></a><figcaption>Pass statistics over 60 days. Most passes are low; long passes need high elevation.</figcaption></figure>
+<figure><a href="gallery/g23_range_and_path_loss.png"><img src="gallery/g23_range_and_path_loss.png" width="1400" height="467" loading="lazy" alt="Slant range and free-space loss against elevation: the horizon costs about 10 dB compared with overhead."></a><figcaption>Slant range and free-space loss against elevation: the horizon costs about 10 dB compared with overhead.</figcaption></figure>
+</div>
+<h3>Imaging coverage of Kenya</h3>
+<div class="gal">
+<figure><a href="gallery/g06_revisit_timeline.png"><img src="gallery/g06_revisit_timeline.png" width="1400" height="674" loading="lazy" alt="Each dot is one daylight imaging opportunity; darker dots need less off-nadir pointing (sharper images)."></a><figcaption>Each dot is one daylight imaging opportunity; darker dots need less off-nadir pointing (sharper images).</figcaption></figure>
+<figure><a href="gallery/g07_coverage_heatmap_kenya.png"><img src="gallery/g07_coverage_heatmap_kenya.png" width="1041" height="1081" loading="lazy" alt="Number of daylight imaging opportunities per 0.25 deg cell over 60 days (range 7-10). Orange dots: the ten targets."></a><figcaption>Number of daylight imaging opportunities per 0.25 deg cell over 60 days (range 7-10). Orange dots: the ten targets.</figcaption></figure>
+<figure><a href="gallery/g08_kenya_strip_passes.png"><img src="gallery/g08_kenya_strip_passes.png" width="1054" height="1000" loading="lazy" alt="Every daylight strip the camera records over Kenya in 60 days. Tracks drift west day by day and fill in the country."></a><figcaption>Every daylight strip the camera records over Kenya in 60 days. Tracks drift west day by day and fill in the country.</figcaption></figure>
+<figure><a href="gallery/g28_orbit_animation.gif"><img src="gallery/g28_orbit_animation.gif" width="512" height="512" loading="lazy" alt="Animation: ten days of passes over East Africa. Daylight tracks (orange) are imaging chances; night tracks are still used for downlink."></a><figcaption>Animation: ten days of passes over East Africa. Daylight tracks (orange) are imaging chances; night tracks are still used for downlink.</figcaption></figure>
+</div>
+<h3>Sunlight and eclipse</h3>
+<div class="gal">
+<figure><a href="gallery/g09_beta_and_eclipse_year.png"><img src="gallery/g09_beta_and_eclipse_year.png" width="1312" height="734" loading="lazy" alt="Beta angle and eclipse duration over the first year. A 10:30 orbit never escapes eclipse: about 35 minutes of every orbit are dark."></a><figcaption>Beta angle and eclipse duration over the first year. A 10:30 orbit never escapes eclipse: about 35 minutes of every orbit are dark.</figcaption></figure>
+</div>
+<h3>Orbital lifetime and the Taifa-1 check</h3>
+<div class="gal">
+<figure><a href="gallery/g11_solar_activity_input.png"><img src="gallery/g11_solar_activity_input.png" width="1400" height="562" loading="lazy" alt="The solar-flux input to the drag model: observed data, NOAA&#x27;s forecast to 2030, then cycle 25 replayed as an assumption."></a><figcaption>The solar-flux input to the drag model: observed data, NOAA&#x27;s forecast to 2030, then cycle 25 replayed as an assumption.</figcaption></figure>
+<figure><a href="gallery/g12_density_profiles.png"><img src="gallery/g12_density_profiles.png" width="910" height="891" loading="lazy" alt="Air density against altitude at solar minimum, moderate and maximum activity (NRLMSIS 2.1)."></a><figcaption>Air density against altitude at solar minimum, moderate and maximum activity (NRLMSIS 2.1).</figcaption></figure>
+<figure><a href="gallery/g13_lifetime_map.png"><img src="gallery/g13_lifetime_map.png" width="1171" height="842" loading="lazy" alt="Lifetime over altitude and ballistic coefficient. The orange bar (475 km, all plausible B) sits between the 3-year and 8-year limits."></a><figcaption>Lifetime over altitude and ballistic coefficient. The orange bar (475 km, all plausible B) sits between the 3-year and 8-year limits.</figcaption></figure>
+<figure><a href="gallery/g14_launch_year_sensitivity.png"><img src="gallery/g14_launch_year_sensitivity.png" width="1279" height="659" loading="lazy" alt="Lifetime from 475 km against launch year. Even the light, high-drag case lasts 3 years only for launches in 2027-2030; launching towards the next solar maximum would need a higher orbit."></a><figcaption>Lifetime from 475 km against launch year. Even the light, high-drag case lasts 3 years only for launches in 2027-2030; launching towards the next solar maximum would need a higher orbit.</figcaption></figure>
+<figure><a href="gallery/g15_taifa1_prediction_error.png"><img src="gallery/g15_taifa1_prediction_error.png" width="1042" height="581" loading="lazy" alt="Taifa-1 lifetime predicted for four assumed masses, against the real 740 days in orbit."></a><figcaption>Taifa-1 lifetime predicted for four assumed masses, against the real 740 days in orbit.</figcaption></figure>
+</div>
+<h3>Power</h3>
+<div class="gal">
+<figure><a href="gallery/g16_power_busiest_day.png"><img src="gallery/g16_power_busiest_day.png" width="1400" height="936" loading="lazy" alt="Power and battery over the busiest imaging day of the 60-day run, with eclipse, imaging and downlink periods marked."></a><figcaption>Power and battery over the busiest imaging day of the 60-day run, with eclipse, imaging and downlink periods marked.</figcaption></figure>
+<figure><a href="gallery/g17_battery_soc_distribution.png"><img src="gallery/g17_battery_soc_distribution.png" width="1161" height="581" loading="lazy" alt="How long the battery spends at each charge level over 60 days, for both solar-panel options."></a><figcaption>How long the battery spends at each charge level over 60 days, for both solar-panel options.</figcaption></figure>
+<figure><a href="gallery/g18_power_by_load.png"><img src="gallery/g18_power_by_load.png" width="1400" height="600" loading="lazy" alt="Orbit-average power by load. The X-band transmitter draws 12 W but runs only ~1 % of the time."></a><figcaption>Orbit-average power by load. The X-band transmitter draws 12 W but runs only ~1 % of the time.</figcaption></figure>
+<figure><a href="gallery/g19_solar_panel_trade.png"><img src="gallery/g19_solar_panel_trade.png" width="1029" height="580" loading="lazy" alt="Orbit-average generation for both panel options against the load and the 20 % margin line."></a><figcaption>Orbit-average generation for both panel options against the load and the 20 % margin line.</figcaption></figure>
+</div>
+<h3>Mass</h3>
+<div class="gal">
+<figure><a href="gallery/g20_mass_budget.png"><img src="gallery/g20_mass_budget.png" width="1133" height="607" loading="lazy" alt="Mass by subsystem, the 10 % margin, and the 6.00 kg 3U limit."></a><figcaption>Mass by subsystem, the 10 % margin, and the 6.00 kg 3U limit.</figcaption></figure>
+</div>
+<h3>Downlink</h3>
+<div class="gal">
+<figure><a href="gallery/g21_adaptive_rate_one_pass.png"><img src="gallery/g21_adaptive_rate_one_pass.png" width="1301" height="921" loading="lazy" alt="One overhead Malindi pass: elevation, range, and the X-band rate chosen at each moment."></a><figcaption>One overhead Malindi pass: elevation, range, and the X-band rate chosen at each moment.</figcaption></figure>
+<figure><a href="gallery/g22_daily_downlink_vs_demand.png"><img src="gallery/g22_daily_downlink_vs_demand.png" width="1400" height="596" loading="lazy" alt="Downlink capacity day by day against what imaging Kenya needs, and the regional growth case."></a><figcaption>Downlink capacity day by day against what imaging Kenya needs, and the regional growth case.</figcaption></figure>
+</div>
+<h3>Detumbling</h3>
+<div class="gal">
+<figure><a href="gallery/g24_detumble_one_case.png"><img src="gallery/g24_detumble_one_case.png" width="1317" height="842" loading="lazy" alt="One detumbling case: the three spin components die away while the coils push against them, saturating (dashed) at first."></a><figcaption>One detumbling case: the three spin components die away while the coils push against them, saturating (dashed) at first.</figcaption></figure>
+<figure><a href="gallery/g25_magnetic_field_map.png"><img src="gallery/g25_magnetic_field_map.png" width="1400" height="673" loading="lazy" alt="Field strength the magnetorquers work against: about twice as strong near the poles as at the equator."></a><figcaption>Field strength the magnetorquers work against: about twice as strong near the poles as at the equator.</figcaption></figure>
+</div>
+<h3>Requirements and spacecraft</h3>
+<div class="gal">
+<figure><a href="gallery/g26_requirement_headroom.png"><img src="gallery/g26_requirement_headroom.png" width="1400" height="714" loading="lazy" alt="Headroom for each requirement. The long-life bound (MR-04, 6 %) and ground resolution (MR-02, 10 %) are the tightest; data capacity and power have the most room."></a><figcaption>Headroom for each requirement. The long-life bound (MR-04, 6 %) and ground resolution (MR-02, 10 %) are the tightest; data capacity and power have the most room.</figcaption></figure>
+<figure><a href="gallery/g27_spacecraft_concept.png"><img src="gallery/g27_spacecraft_concept.png" width="950" height="984" loading="lazy" alt="Concept sketch (not CAD): Concept sketch of the baseline 3U: camera on one end, body-mounted cells on four sides, X-band patch and UHF antennas on the other end. Not to engineering detail."></a><figcaption>Concept sketch (not CAD): Concept sketch of the baseline 3U: camera on one end, body-mounted cells on four sides, X-band patch and UHF antennas on the other end. Not to engineering detail.</figcaption></figure>
+</div>
 
 <h2>Mistakes I caught</h2>
 <ul>
