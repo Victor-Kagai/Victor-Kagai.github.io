@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C-Check Planning – Generic Narrowbody – Victor Kagai</title>
+<meta name="author" content="Victor Kagai">
+<meta name="description" content="Victor Kagai planned a light C-check for a generic narrowbody aircraft: a 48-task, 2,496 man-hour work package, a critical path schedule levelled against headcount (20.2-day turnaround), turnaround levers and Monte Carlo schedule risk for a Nairobi hangar.">
+<link rel="canonical" href="https://victor-kagai.github.io/projects/ccheck-planning/">
+<meta property="og:title" content="C-Check Planning – Generic Narrowbody">
+<meta property="og:description" content="Work package, critical path, resource levelling and schedule risk for a C-check in a Nairobi hangar.">
+<meta property="og:url" content="https://victor-kagai.github.io/projects/ccheck-planning/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://victor-kagai.github.io/projects/ccheck-planning/risk-scurve.png">
+<style>
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2937;line-height:1.6;margin:0;background:#f7f8fa}
+  .wrap{max-width:820px;margin:0 auto;padding:20px 20px 60px}
+  nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:18px}
+  a{color:#1d6fd8}
+  h1{font-size:30px;line-height:1.2;color:#0f172a;margin:6px 0 10px}
+  h2{font-size:20px;color:#0f172a;margin:30px 0 8px}
+  .lede{font-size:17px;color:#475569;font-style:italic}
+  table.facts{border-collapse:collapse;margin:16px 0;width:100%;background:#fff;border-radius:10px;overflow:hidden}
+  table.facts td{border-bottom:1px solid #e5e7eb;padding:9px 12px;vertical-align:top;font-size:15px}
+  table.facts td:first-child{font-weight:600;width:120px;color:#0f172a}
+  img{max-width:100%;height:auto;border:1px solid #e5e7eb;border-radius:12px;background:#fff}
+  figure{margin:16px 0} figcaption{font-size:13px;color:#64748b;margin-top:6px}
+  .dl{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+  .btn{display:inline-block;padding:10px 16px;border-radius:10px;background:#1d6fd8;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+  .btn.line{background:#fff;color:#1d6fd8;border:1px solid #1d6fd8}
+  .note{font-size:13px;color:#64748b;margin-top:30px;border-top:1px solid #e5e7eb;padding-top:10px}
+  li{margin-bottom:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="../../#projects">← Victor Kagai · Portfolio</a><a href="Kagai_2026_CCheck_Planning_Report.pdf" download>Download report (PDF)</a></nav>
+
+<h1>C-Check Planning – Generic Narrowbody</h1>
+<p class="lede">Every day an aircraft spends in the hangar is a day it can't fly. I planned a C-check from arrival to redelivery and worked out what really limits the turnaround time.</p>
+
+<table class="facts">
+<tr><td>Type</td><td>Independent academic project</td></tr>
+<tr><td>Aircraft</td><td>Generic twin-engine narrowbody (737 / A320 class), one hangar bay, 2 shifts × 8 h, 7 days a week</td></tr>
+<tr><td>Methods</td><td>Work breakdown, critical path method (CPM), resource levelling, scenario analysis, Monte Carlo schedule risk</td></tr>
+<tr><td>Tools</td><td>Excel (CPM built with formulas), Python, ProjectLibre (MS Project XML), Word</td></tr>
+<tr><td>Duration</td><td>About 2 weeks, 5–20 October 2026</td></tr>
+</table>
+
+<div class="dl">
+  <a class="btn" href="Kagai_2026_CCheck_Planning_Report.pdf" download>Technical report (PDF)</a>
+  <a class="btn line" href="CCheck_Planning_Workbook.xlsx" download>Planning workbook (XLSX)</a>
+  <a class="btn line" href="CCheck_Plan_ProjectLibre.xml" download>ProjectLibre schedule (XML)</a>
+  <a class="btn line" href="https://github.com/Victor-Kagai/ccheck-planning-narrowbody" target="_blank" rel="noopener">Source on GitHub</a>
+</div>
+
+<h2>Why I did it</h2>
+<p>In October 2026 lecturers at Kenya's public universities went on a nationwide strike, and classes stopped. Rather than wait, I used the time to get my footing in aircraft maintenance planning, an area my degree barely touches, by planning a full C-check myself from arrival to redelivery.</p>
+
+<h2>The problem</h2>
+<p>A C-check opens up the whole aircraft for detailed inspection. The planner has to fit routine tasks, modifications and an unknown amount of non-routine findings around a fixed number of mechanics, avionics, structures, NDT and cabin staff. They then have to give the airline a redelivery date the hangar can actually keep.</p>
+
+<h2>What I did</h2>
+<ol>
+  <li><b>Built the work package.</b> 48 tasks in 7 phases (induction, access, inspection, non-routine work, modifications, close-up, test and release), 2,496 man-hours, each task with its ATA chapter, zone, trade, crew and predecessors.</li>
+  <li><b>Found the critical path</b> with a forward and backward pass built in Excel formulas. With unlimited staff the check would take 16.1 days.</li>
+  <li><b>Checked the workforce.</b> That plan needed up to 167 % of the avionics team and 144 % of the cabin team, with 13 trade-days over capacity.</li>
+  <li><b>Levelled the plan.</b> I delayed non-critical tasks into their float so no trade goes above its headcount. The result is 20.2 days, with redelivery on day 21.</li>
+  <li><b>Tested turnaround levers:</b> extra staff, a third shift, pre-kitting, and low and high findings rates. Each scenario was re-planned and re-levelled.</li>
+  <li><b>Designed the hangar layout:</b> docking, stores and kitting, tool control, quarantine, NDT, hazmat, and safety zones.</li>
+  <li><b>Added schedule risk for a Nairobi hangar.</b> Most parts for a repair aren't stocked locally: they're flown in and cleared through JKIA customs, and their release certificates (EASA Form 1 / FAA 8130-3) are checked before fitting. I simulated 2,000 checks with uncertain findings, task overruns and imported parts, re-levelling the whole plan in every run.</li>
+</ol>
+
+<figure>
+<img src="gantt.png" width="1440" height="1560" loading="lazy" alt="Gantt chart of the levelled C-check: 48 tasks over 21 days, critical-path tasks in dark blue, tasks with float in light blue, and hatched bars showing where levelling delayed a task.">
+<figcaption>The levelled schedule: critical path in dark blue, hatched bars show where levelling pushed a task back to keep each trade within its headcount.</figcaption></figure>
+
+<h2>Results</h2>
+<ul>
+  <li><b>20.2-day</b> levelled turnaround (16.1 days unconstrained); <b>2,496 MH</b> across 5 trades</li>
+  <li><b>Bottleneck: avionics.</b> One extra technician per shift saves 1.6 days.</li>
+  <li><b>Best lever:</b> a third shift brings the turnaround down to <b>13.5 days</b></li>
+  <li><b>Levers don't add up:</b> once avionics is relieved, the wing fuel-tank chain sets the pace, so extra structures staff don't help</li>
+  <li><b>Findings risk:</b> a high non-routine rate adds 1.7 days</li>
+  <li><b>Risk:</b> only <b>6 %</b> of simulated checks meet the 21-day plan. The P80 is 24.8 days, so the date to quote the airline is <b>day 25</b></li>
+  <li><b>Biggest risk driver:</b> parts not in stock in Nairobi (1.9 days off the P80), then JKIA clearance (1.2 days)</li>
+  <li><b>What pays:</b> pre-cleared imports and one more avionics technician each pay for themselves at an assumed USD 30,000 per day late. A parts kit alone doesn't, but all three together cut the average from 23.6 to 21.1 days</li>
+</ul>
+
+<figure>
+<img src="risk-scurve.png" width="1430" height="780" loading="lazy" alt="Cumulative chance that the check is finished against turnaround time, from 2,000 simulations. Baseline P80 24.8 days; parts kit plus pre-cleared imports P80 23.2 days; adding one avionics technician P80 21.8 days.">
+<figcaption>2,000 simulated checks. The plan says 20.2 days; quoting the P80 means promising 25.</figcaption></figure>
+
+<figure>
+<img src="hangar-layout.png" width="1760" height="1155" loading="lazy" alt="Plan view of the hangar bay with the aircraft, work stands, stores, kitting area, tool crib, quarantine cage, NDT room, hazmat store, exits and fire extinguishers.">
+<figcaption>Hangar layout: material flow from stores to kitting to the aircraft, tool control and safety zones.</figcaption></figure>
+
+<h2>What I learned</h2>
+<ul>
+  <li>The critical path on its own is an optimistic date. Only a workforce-levelled plan gives a date the hangar can keep.</li>
+  <li>After levelling, the critical path runs through the scarce trade, not just the task logic.</li>
+  <li>Access and close-up work (39 % of the hours here) matter as much as the inspections themselves.</li>
+  <li>A plan is a single number, but the airline needs a promise. Quoting the P80 date is honest; quoting the plan means being late most of the time.</li>
+  <li>Bottlenecks interact: fixing parts supply exposes the avionics team again, so mitigations have to be judged together.</li>
+</ul>
+
+<h2>Limitations and next steps</h2>
+<p>Man-hours, crews, findings rates, stock levels, lead times and costs are reasoned assumptions, not real check or supplier data. Next step: replace them with real stock and lead-time data and compare against a real check package.</p>
+
+<p class="note">Academic exercise. Not approved maintenance data. © 2026 Victor Kagai.</p>
+</div>
+</body>
+</html>
