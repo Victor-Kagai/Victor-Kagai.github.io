@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenyan Earth-Observation CubeSat: Mission Design – Victor Kagai</title>
+<meta name="author" content="Victor Kagai">
+<meta name="description" content="Victor Kagai designed the mission for a 3U Earth-observation CubeSat over Kenya: orbit trade, drag lifetime tested against Taifa-1's real re-entry, ground contacts, power, link, data and mass budgets, and B-dot detumbling.">
+<link rel="canonical" href="https://victor-kagai.github.io/projects/cubesat-mission/">
+<meta property="og:title" content="Kenyan Earth-Observation CubeSat: Mission Design">
+<meta property="og:description" content="Orbit, lifetime, link, power and detumbling design for a 3U CubeSat imaging Kenya, with the lifetime model tested on Taifa-1.">
+<meta property="og:url" content="https://victor-kagai.github.io/projects/cubesat-mission/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://victor-kagai.github.io/projects/cubesat-mission/taifa1-validation.png">
+<style>
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2937;line-height:1.6;margin:0;background:#f7f8fa}
+  .wrap{max-width:820px;margin:0 auto;padding:20px 20px 60px}
+  nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:18px}
+  a{color:#1d6fd8}
+  h1{font-size:30px;line-height:1.2;color:#0f172a;margin:6px 0 10px}
+  h2{font-size:20px;color:#0f172a;margin:30px 0 8px}
+  .lede{font-size:17px;color:#475569;font-style:italic}
+  table.facts{border-collapse:collapse;margin:16px 0;width:100%;background:#fff;border-radius:10px;overflow:hidden}
+  table.facts td{border-bottom:1px solid #e5e7eb;padding:9px 12px;vertical-align:top;font-size:15px}
+  table.facts td:first-child{font-weight:600;width:120px;color:#0f172a}
+  img{max-width:100%;height:auto;border:1px solid #e5e7eb;border-radius:12px;background:#fff}
+  figure{margin:16px 0} figcaption{font-size:13px;color:#64748b;margin-top:6px}
+  .dl{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+  .btn{display:inline-block;padding:10px 16px;border-radius:10px;background:#1d6fd8;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+  .btn.line{background:#fff;color:#1d6fd8;border:1px solid #1d6fd8}
+  .note{font-size:13px;color:#64748b;margin-top:30px;border-top:1px solid #e5e7eb;padding-top:10px}
+  li{margin-bottom:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="../../#projects">← Victor Kagai · Portfolio</a><a href="Kagai_2026_CubeSat_Mission_Design.pdf" download>Download report (PDF)</a></nav>
+
+<h1>Kenyan Earth-Observation CubeSat: Mission Design</h1>
+<p class="lede">Which orbit should a small Kenyan imaging satellite fly, how long will it last, and can it get its data down? I designed the mission for a 3U CubeSat and tested my lifetime model against a Kenyan satellite that actually re-entered.</p>
+
+<table class="facts">
+<tr><td>Type</td><td>Independent study. Generic spacecraft, not affiliated with the Kenya Space Agency or any operator</td></tr>
+<tr><td>Spacecraft</td><td>3U Earth-observation CubeSat, ground stations at Nairobi and Malindi</td></tr>
+<tr><td>Methods</td><td>SGP4 orbit propagation, drag lifetime with NRLMSIS 2.1 and real space weather, link, power, data and mass budgets, Monte Carlo B-dot detumbling</td></tr>
+<tr><td>Tools</td><td>Python (sgp4, NRLMSIS, numpy, matplotlib), Excel with live formulas, Word</td></tr>
+<tr><td>Date</td><td>December 2026</td></tr>
+</table>
+
+<div class="dl">
+  <a class="btn" href="Kagai_2026_CubeSat_Mission_Design.pdf" download>Technical report (PDF)</a>
+  <a class="btn line" href="CubeSat_Mission_Design.xlsx" download>Design workbook (XLSX)</a>
+  <a class="btn line" href="https://github.com/Victor-Kagai/cubesat-mission-design-kenya" target="_blank" rel="noopener">Source on GitHub</a>
+</div>
+
+<h2>Why I did it</h2>
+<p>My work so far had been UAVs, guidance and control, and aircraft maintenance. Space was missing, even though aerospace engineering covers both. I wanted a space project I could do properly on a laptop, that used real data and could be checked against something that actually happened, and that was connected to Kenya.</p>
+<p>Kenya has flown two satellites. Taifa-1, a 3U Earth-observation CubeSat, launched in April 2023 and re-entered on 24 April 2025, near the peak of solar cycle 25. That made it a natural test: if my lifetime model could predict Taifa-1's re-entry, I could trust it more for a new design.</p>
+
+<h2>What I did</h2>
+<ol>
+  <li><b>Requirements.</b> Wrote 11 mission requirements (resolution, revisit, lifetime, disposal, data volume, power, mass) and checked each one with a formula in the workbook.</li>
+  <li><b>Orbit trade.</b> Compared nine sun-synchronous altitudes from 400 to 600 km for revisit over ten Kenyan sites, image resolution, ground-station contact and lifetime.</li>
+  <li><b>Lifetime, tested on Taifa-1.</b> Built a drag model with NRLMSIS 2.1 and real CelesTrak space-weather data, ran it from Taifa-1's early orbit with no tuning, then compared it with the real re-entry date.</li>
+  <li><b>Budgets.</b> Power (with a 60-day energy simulation), X-band and UHF links over whole passes, onboard data, and mass with margin.</li>
+  <li><b>Detumbling.</b> Simulated B-dot magnetorquer control after deployment over 40 random tip-off cases.</li>
+</ol>
+
+<figure>
+<img src="taifa1-validation.png" width="1388" height="1062" loading="lazy" alt="Predicted versus actual orbital decay of Taifa-1 (NORAD 56208). Untuned predictions for 3.0, 4.0 and 4.5 kg tumbling cases re-enter early; the fitted ballistic coefficient matches the actual re-entry on 24 April 2025. Below, observed F10.7 solar activity from 2023 to 2025.">
+<figcaption>The lifetime model against Taifa-1's real decay. Untuned, it predicted re-entry 8–30 % early; the fitted drag parameter is carried as the central case.</figcaption></figure>
+
+<h2>Results</h2>
+<ul>
+  <li><b>Orbit:</b> 475 km sun-synchronous, 10:30 descending node (97.31°). It meets <b>11 of 11</b> requirements</li>
+  <li><b>Lifetime sets the altitude:</b> 4.2 to 7.5 years from a June 2027 launch. Of the nine altitudes, only 475 km meets both the 3-year mission and the 5-year post-mission disposal rule</li>
+  <li><b>Imaging:</b> 4.5 m resolution; revisit to ten Kenyan sites averages 7.3 days, with a worst gap of 10 days</li>
+  <li><b>Downlink:</b> a fixed 50 Mbps X-band link fails at the 10° horizon mask (−1.4 dB). Stepping the rate between 10 and 100 Mbps brings down <b>21.9 Gbit/day</b> at Malindi, twice the best fixed rate</li>
+  <li><b>Power:</b> body-mounted panels give a 44 % margin, so deployable wings were dropped; deepest battery discharge 7.5 % over 60 days</li>
+  <li><b>Detumbling:</b> 10°/s to below 0.5°/s in at most 1.2 hours across 40 cases</li>
+  <li><b>Mass:</b> 4.51 kg with 10 % margin, against the 6.00 kg 3U limit</li>
+</ul>
+
+<figure>
+<img src="orbit-trade.png" width="1465" height="1102" loading="lazy" alt="Four panels against altitude from 400 to 600 km: revisit over 10 Kenyan targets, orbital lifetime for three drag cases with the 3-year mission and 8-year disposal lines, ground sample distance, and daily ground-station contact at Malindi and Nairobi.">
+<figcaption>The orbit trade. The lifetime panel is what fixes the altitude: the shaded band is the only one between the mission and disposal limits.</figcaption></figure>
+
+<figure>
+<img src="groundtrack.png" width="1083" height="1082" loading="lazy" alt="Three days of ground tracks over Kenya for the 475 km sun-synchronous orbit, with the ten target sites and the Nairobi and Malindi ground stations and their 10 degree visibility circles.">
+<figcaption>Three days of ground tracks over Kenya, with the Nairobi and Malindi ground stations.</figcaption></figure>
+
+<h2>Mistakes I caught</h2>
+<ul>
+  <li>My first revisit result was four images a day of every site, which is impossible for one satellite. Targets on the far side of the Earth were passing the off-nadir test; adding a horizon check gave a realistic 7 days.</li>
+  <li>My first B-dot law used the raw magnetic field instead of its direction, so the commanded moment was a billion times too small and nothing happened.</li>
+  <li>A fixed-rate link that looked fine at 30° failed at the horizon. Checking the whole pass led to adaptive rate, which doubled the data.</li>
+</ul>
+
+<h2>What I learned</h2>
+<ul>
+  <li>Test the model on something real before trusting it. Taifa-1 showed a bias I would never have found by checking my code against itself.</li>
+  <li>Look at the worst case, not the mean: worst revisit gaps, the deepest discharge, the link at the horizon.</li>
+  <li>The orbit was chosen by the debris rule and solar activity, not by the camera.</li>
+  <li>An equatorial country sees a polar orbiter only about twice a day, which is why the link design matters so much.</li>
+</ul>
+
+<h2>Limitations and next steps</h2>
+<p>The hardware is generic: masses, powers and efficiencies are typical values, not one supplier's datasheets. Frames are simplified for mission-level design, not precise pointing. Next steps: cloud climatology to turn geometric revisit into usable images, ITU-R rain attenuation for Malindi, launch-date sensitivity with a drag-sail option, and the reaction-wheel controller that takes over after detumbling.</p>
+
+<p class="note">Independent study, not affiliated with the Kenya Space Agency or any operator. © 2026 Victor Kagai.</p>
+</div>
+</body>
+</html>
