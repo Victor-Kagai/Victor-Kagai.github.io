@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ribless Morphing Wing: Twist Control with Soft Actuators – Victor Kagai</title>
+<meta name="author" content="Victor Kagai">
+<meta name="description" content="Victor Kagai designed and analysed a ribless wing that bends and twists with soft electrohydraulic actuators: parametric CAD, CalculiX FEA, vortex-lattice aeroelasticity and SU2 CFD. A ±45° actuator layout gives 19 times more twist.">
+<link rel="canonical" href="https://victor-kagai.github.io/projects/morphing-wing/">
+<meta property="og:title" content="Ribless Morphing Wing: Twist Control with Soft Actuators">
+<meta property="og:description" content="CAD, FEA, aeroelasticity and CFD of a ribless wing twisted by soft artificial-muscle actuators.">
+<meta property="og:url" content="https://victor-kagai.github.io/projects/morphing-wing/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://victor-kagai.github.io/projects/morphing-wing/fea-deformed.png">
+<style>
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2937;line-height:1.6;margin:0;background:#f7f8fa}
+  .wrap{max-width:820px;margin:0 auto;padding:20px 20px 60px}
+  nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:18px}
+  a{color:#1d6fd8}
+  h1{font-size:30px;line-height:1.2;color:#0f172a;margin:6px 0 10px}
+  h2{font-size:20px;color:#0f172a;margin:30px 0 8px}
+  .lede{font-size:17px;color:#475569;font-style:italic}
+  table{border-collapse:collapse;margin:16px 0;width:100%;background:#fff;border-radius:10px;overflow:hidden}
+  td,th{border-bottom:1px solid #e5e7eb;padding:9px 12px;vertical-align:top;font-size:15px;text-align:left}
+  table.facts td:first-child{font-weight:600;width:120px;color:#0f172a}
+  th{background:#f1f5f9;color:#0f172a;font-size:14px}
+  img{max-width:100%;height:auto;border:1px solid #e5e7eb;border-radius:12px;background:#fff}
+  figure{margin:16px 0} figcaption{font-size:13px;color:#64748b;margin-top:6px}
+  .dl{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+  .btn{display:inline-block;padding:10px 16px;border-radius:10px;background:#1d6fd8;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+  .btn.line{background:#fff;color:#1d6fd8;border:1px solid #1d6fd8}
+  .note{font-size:13px;color:#64748b;margin-top:30px;border-top:1px solid #e5e7eb;padding-top:10px}
+  li{margin-bottom:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="../../#projects">← Victor Kagai · Portfolio</a><a href="https://github.com/Victor-Kagai/ribless-morphing-wing/blob/main/report/Kagai_2026_Ribless_Morphing_Wing_Report.pdf" target="_blank" rel="noopener">Read the report (PDF)</a></nav>
+
+<h1>Ribless Morphing Wing: Twist Control with Soft Actuators</h1>
+<p class="lede">Can a wing bend and twist without ribs, hinges, motors or gears? I designed one around soft "artificial muscle" actuators and took it from hand sizing through CAD, finite elements and aeroelasticity to CFD.</p>
+
+<table class="facts">
+<tr><td>Type</td><td>Independent academic concept study; actuator and material properties are assumed from published ranges, and nothing has been physically tested yet</td></tr>
+<tr><td>Wing</td><td>300 mm semi-span, 120 mm chord, NACA 0012, wind-tunnel scale (10–12 m/s, Re ≈ 80–100k)</td></tr>
+<tr><td>Methods</td><td>Beam theory, parametric CAD, 3-D FEA, modal analysis, vortex-lattice aerodynamics, static aeroelasticity, RANS and Euler CFD</td></tr>
+<tr><td>Tools</td><td>Python, OpenCascade (CAD), CalculiX (FEA), NeuralFoil and AeroSandbox (aero), gmsh and SU2 (CFD), all open source</td></tr>
+<tr><td>Date</td><td>December 2026</td></tr>
+</table>
+
+<div class="dl">
+  <a class="btn" href="https://github.com/Victor-Kagai/ribless-morphing-wing/blob/main/report/Kagai_2026_Ribless_Morphing_Wing_Report.pdf" target="_blank" rel="noopener">Technical report (PDF)</a>
+  <a class="btn line" href="https://github.com/Victor-Kagai/ribless-morphing-wing" target="_blank" rel="noopener">Code, CAD and data on GitHub</a>
+</div>
+
+<h2>Why I did it</h2>
+<p>Three reasons. My guidance work is on small UAVs, which roll with hinged ailerons driven by servos, and I wanted to know whether a soft wing could do the same job by twisting itself. My projects so far were guidance, simulation and maintenance planning, so I also wanted to work through one full structures chain myself: CAD, finite elements, aeroelasticity and CFD, on open-source tools. And I have long been curious about how birds change the shape of their wings with no hinges at all, and whether soft artificial muscles can do something similar.</p>
+
+<h2>The concept</h2>
+<p>The wing has <b>no ribs and no spar box</b>. A 1 mm carbon-fibre plate on the chord mid-plane carries the bending load, a flexible foam core and elastomer skin give the airfoil shape, and six strips of soft electrohydraulic actuators (liquid-filled pouches that contract like a muscle when a high voltage is applied) sit above and below the plate.</p>
+
+<figure>
+<img src="cad.png" width="1400" height="642" loading="lazy" alt="CAD of the ribless wing: the assembly with the foam core and skin shown transparent, and an exploded view of the carbon stiffener plate with three pairs of actuator strips and no ribs">
+<figcaption>Parametric CAD: the assembly (foam and skin transparent) and the exploded internal structure. One parameter file drives every analysis.</figcaption></figure>
+
+<h2>What I did</h2>
+<ol>
+  <li><b>Hand sizing.</b> Treated the section as a composite beam to choose the plate thickness. The ratio of actuator deflection to air-load deflection turned out not to depend on thickness, so thickness was set by a deflection target.</li>
+  <li><b>CAD.</b> Built the wing parametrically on the OpenCascade kernel and exported STEP and STL.</li>
+  <li><b>Finite elements.</b> Wrote my own layer-conforming hex mesher (36,000 elements) and ran CalculiX. A tip-load check matches beam theory to <b>0.4 %</b>. The actuators are modelled as layers that contract the way a part shrinks when it cools (the thermal analogy). Also strength margins and natural frequencies.</li>
+  <li><b>Aeroelasticity.</b> Coupled vortex-lattice aerodynamics to the FEA to find how lift changes as the wing flexes and where static divergence sets in.</li>
+  <li><b>CFD.</b> SU2: 2-D RANS with a transition model, and 3-D Euler on a 1.9 M-cell mesh with a grid check. 3-D lift agrees with the vortex-lattice model within about 4 %.</li>
+</ol>
+
+<figure>
+<img src="fea-deformed.png" width="1400" height="969" loading="lazy" alt="FEA deformed shapes for four cases: upper actuators bending the tip up about 10 mm; front-up rear-down pairs giving only 0.12 degrees of twist; plus and minus 45 degree diagonal actuators giving 2.25 degrees of twist with no bending; and the ultimate air load bending the tip 28.6 mm">
+<figcaption>FEA deformed shapes (actuation cases magnified 3×): bending, the obvious twist layout, the ±45° layout, and the ultimate air load.</figcaption></figure>
+
+<h2>The design change that mattered</h2>
+<p>The obvious way to twist the wing is to drive a front pair of actuators up and a rear pair down. In a ribless wing that gives only <b>0.12°</b> of twist, because a continuous plate resists bending one way at the front and the other way at the rear. What twists a plate is a torque, and an actuator layer that contracts at +45° on the upper side and −45° on the lower side produces exactly that. With the same strips and voltage, the tip twist rises to <b>2.25°</b> with no bending: <b>19 times more</b>, enough for roll control at about 43°/s on a small model.</p>
+
+<figure>
+<img src="morphing-authority.png" width="1400" height="388" loading="lazy" alt="Bar charts comparing four actuator layouts: tip deflection, tip twist and steady roll rate at 10 m/s. Bending gives 10 mm of deflection; the plus and minus 30 and 45 degree diagonal layouts give about 2 degrees of twist and 37 to 43 degrees per second of roll">
+<figcaption>Morphing authority of each actuator layout: FEA shapes fed into the vortex-lattice model.</figcaption></figure>
+
+<h2>Results</h2>
+<table>
+<tr><th>Result</th><th>Value</th></tr>
+<tr><td>FEA validation (tip load vs beam theory)</td><td>+0.4 %</td></tr>
+<tr><td>Bending authority, upper actuators on</td><td>10.0 mm tip deflection</td></tr>
+<tr><td>Twist, front-up / rear-down pairs</td><td>0.12°</td></tr>
+<tr><td>Twist, ±45° diagonal actuators</td><td>2.25° (19×), about 43°/s roll at 10 m/s</td></tr>
+<tr><td>Peak carbon-plate stress at ultimate load</td><td>35.6 MPa of 600 MPa allowable (6 %)</td></tr>
+<tr><td>First natural frequency</td><td>7.0 Hz (bending)</td></tr>
+<tr><td>Static divergence speed</td><td>78 m/s, 6.5× the maximum test speed</td></tr>
+<tr><td>3-D CFD lift at 4°, rigid wing</td><td>CL 0.287 vs 0.276 from the vortex-lattice model</td></tr>
+<tr><td>Lift gain from the ±45° twist at 4°</td><td>ΔCL +0.074 in CFD vs +0.063 in the vortex-lattice model</td></tr>
+</table>
+
+<figure>
+<img src="cfd3d.png" width="1400" height="392" loading="lazy" alt="3-D SU2 Euler results: wing lift coefficient against angle of attack compared with the vortex-lattice line, chordwise pressure coefficient at three span stations for the rigid and twisted wing, and an upper-surface pressure map at 4 degrees">
+<figcaption>3-D CFD (SU2 Euler): lift against the vortex-lattice model, chordwise pressure for the rigid and twisted wing, and the upper-surface pressure map.</figcaption></figure>
+
+<figure>
+<img src="tip-vortex.png" width="1280" height="640" loading="lazy" alt="Cross-flow velocity in a plane half a chord behind the trailing edge, showing the tip vortex rolling up near the wing tip">
+<figcaption>The tip vortex, half a chord behind the trailing edge.</figcaption></figure>
+
+<h2>What I learned</h2>
+<ul>
+  <li><b>Stiffness, not strength, sizes a ribless wing.</b> At ultimate load the plate works at 6 % of its allowable stress; deflection and actuator authority are what drive the design.</li>
+  <li><b>Bending is easy but does little.</b> Bending the tip 10 mm barely changes lift. Twist is what controls lift and roll.</li>
+  <li><b>Check the mesh where the physics is decided.</b> On a first 3-D mesh, a bent wing showed 23 % more lift at a root section identical to the rigid wing's, which is impossible. In inviscid flow the trailing edge sets the circulation, and refining it there removed the error.</li>
+</ul>
+
+<h2>Limitations and next steps</h2>
+<p>Linear FEA; the actuators are an equivalent linear layer without their electrostatic pull-in or hysteresis; foam and actuator properties are assumed; the 3-D CFD is inviscid; no test data yet. Next steps: characterise one actuator strip on a load frame, build a 300 mm demonstrator, measure its shape with a camera at 0–8 kV, and test it in a wind tunnel on a load balance.</p>
+
+<p class="note">Independent academic concept study. © 2026 Victor Kagai.</p>
+</div>
+</body>
+</html>
